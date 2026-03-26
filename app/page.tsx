@@ -9,7 +9,7 @@ import { AnimatedBrand } from "@/components/animated-brand"
 import { HeroSection } from "@/components/hero-section"
 import { FeaturesGrid } from "@/components/features-grid"
 import { TechTicker } from "@/components/tech-ticker"
-import { CTASection } from "@/components/cta-section"
+import { WhySection } from "@/components/why-section"
 import { FAQSection } from "@/components/faq-section"
 import { Footer } from "@/components/footer"
 
@@ -24,7 +24,7 @@ export default function Home() {
 
     const timer2 = setTimeout(() => {
       setAnimationPhase("complete")
-    }, 2000)
+    }, 1650)
 
     return () => {
       clearTimeout(timer1)
@@ -37,11 +37,7 @@ export default function Home() {
       <HexagonBackground
         hexagonSize={75}
         hexagonMargin={3}
-        className="fixed inset-0 z-0 bg-[#020202]"
-        hexagonProps={{
-          className:
-            "before:!bg-[#020202] after:!bg-[#0a0a0a] hover:before:!bg-primary/15 hover:after:!bg-[#020202]",
-        }}
+        className="fixed inset-0 z-0"
       />
       <div
         className="relative z-10 pointer-events-none [&_a]:pointer-events-auto [&_button]:pointer-events-auto [&_input]:pointer-events-auto [&_[role=button]]:pointer-events-auto"
@@ -57,7 +53,7 @@ export default function Home() {
           >
             <FeaturesGrid />
             <TechTicker />
-            <CTASection />
+            <WhySection />
             <FAQSection />
             <Footer />
           </motion.div>

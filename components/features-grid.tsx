@@ -6,7 +6,7 @@ import { Rocket, LineChart, TrendingUp, Zap, Shield, Split, ChevronLeft, Chevron
 import { TextRevealBlur } from "./text-reveal-blur"
 
 const CARD_WIDTH = 280
-const GAP = 24
+const GAP = 16
 const SCROLL_AMOUNT = CARD_WIDTH + GAP
 const VISIBLE_BOXES = 4
 const CONTAINER_WIDTH = VISIBLE_BOXES * CARD_WIDTH + (VISIBLE_BOXES - 1) * GAP
@@ -50,27 +50,6 @@ const features = [
   },
 ]
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-    },
-  },
-}
-
 export function FeaturesGrid() {
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -83,89 +62,88 @@ export function FeaturesGrid() {
   }
 
   return (
-    <section id="features" className="py-24 px-6">
+    <section id="features" className="pt-10 pb-20 px-6">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            <TextRevealBlur triggerOnView delay={0.5} className="inline-block">
-              Everything you need to <span className="text-primary">dominate</span>
+          <div className="flex items-center gap-3 mb-5">
+            <span className="text-primary font-mono text-xs tracking-[0.2em] opacity-60">01 //</span>
+            <span className="h-px w-12 bg-primary/20" />
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 leading-tight">
+            <TextRevealBlur triggerOnView delay={0.3} className="inline-block">
+              Everything you need to{" "}
+              <span className="text-primary">dominate</span>
             </TextRevealBlur>
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            <TextRevealBlur triggerOnView delay={0.7} duration={0.8}>
+          <p className="text-muted-foreground text-lg max-w-xl leading-relaxed">
+            <TextRevealBlur triggerOnView delay={0.5} duration={0.8}>
               Professional-grade tools for token deployment, trading, and market making on Solana.
             </TextRevealBlur>
           </p>
         </motion.div>
 
-        <div className="relative -mx-6 px-12">
-          <motion.button
-            type="button"
-            onClick={() => scroll("left")}
-            aria-label="Poprzednie"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] hover:bg-white/[0.08] hover:border-primary/50 hover:text-primary transition-all duration-300 text-foreground"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </motion.button>
-          <motion.button
-            type="button"
-            onClick={() => scroll("right")}
-            aria-label="Następne"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-10 h-10 flex items-center justify-center bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] hover:bg-white/[0.08] hover:border-primary/50 hover:text-primary transition-all duration-300 text-foreground"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </motion.button>
+        <div className="relative -mx-6 px-10">
+          {(["left", "right"] as const).map((dir) => (
+            <motion.button
+              key={dir}
+              type="button"
+              onClick={() => scroll(dir)}
+              aria-label={dir === "left" ? "Previous" : "Next"}
+              whileTap={{ scale: 0.93 }}
+              className={`absolute ${dir === "left" ? "left-0" : "right-0"} top-1/2 -translate-y-1/2 z-20 w-9 h-9 flex items-center justify-center border border-white/[0.08] hover:border-primary/35 bg-black/40 backdrop-blur-sm hover:text-primary text-white/35 transition-all duration-200 cursor-pointer`}
+            >
+              {dir === "left" ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+            </motion.button>
+          ))}
 
           <motion.div
             ref={scrollRef}
-            variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="flex gap-6 overflow-x-auto overflow-y-hidden pb-2 mx-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }}
+            className="flex gap-4 overflow-x-auto overflow-y-hidden pb-2 mx-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
             style={{ maxWidth: CONTAINER_WIDTH }}
           >
-          {features.map((feature) => (
-            <motion.div
-              key={feature.title}
-              variants={itemVariants}
-              whileHover={{ scale: 1.02 }}
-              className="group relative p-6 w-[280px] h-[280px] shrink-0 flex flex-col bg-white/[0.02] backdrop-blur-xl hover:bg-white/[0.04] transition-all duration-300"
-            >
-              {/* Glow effect on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
-              <div className="relative z-10 flex flex-col flex-1">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                  <feature.icon className="w-6 h-6 text-primary" />
+            {features.map((feature) => (
+              <motion.div
+                key={feature.title}
+                variants={{
+                  hidden: { opacity: 0, y: 20 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+                }}
+                className="group relative w-[280px] h-[280px] shrink-0 flex flex-col p-6 border border-white/[0.07] hover:border-primary/20 bg-white/[0.025] hover:bg-white/[0.038] transition-all duration-300 cursor-default"
+              >
+                {/* Bottom accent line */}
+                <div className="absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-primary/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                <div className="relative z-10 flex flex-col flex-1">
+                  <div className="w-11 h-11 border border-white/[0.08] group-hover:border-primary/25 flex items-center justify-center mb-5 transition-all duration-300 bg-white/[0.02] group-hover:bg-primary/[0.05]">
+                    <feature.icon className="w-5 h-5 text-white/45 group-hover:text-primary transition-colors duration-300" />
+                  </div>
+
+                  <h3 className="text-base font-semibold mb-2 tracking-tight">{feature.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed flex-1">{feature.description}</p>
+
+                  <div className="flex flex-wrap gap-1.5 mt-4">
+                    {feature.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 border border-white/[0.07] bg-white/[0.02] text-[11px] font-mono text-white/30 group-hover:border-primary/18 group-hover:text-primary/55 transition-all duration-300"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                
-                <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4 leading-relaxed flex-1">{feature.description}</p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {feature.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-1 bg-secondary text-xs font-mono text-muted-foreground rounded"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </div>

@@ -4,10 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import 'lenis/dist/lenis.css'
 import './globals.css'
 import { SmoothScroll } from '@/components/smooth-scroll'
-import {
-  CursorProvider,
-  Cursor,
-} from '@/components/animate-ui/components/animate/cursor'
+import { ConditionalCursor } from '@/components/conditional-cursor'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -55,10 +52,9 @@ export default function RootLayout({
       </head>
       <body className={`${manrope.variable} font-sans antialiased`} style={{ backgroundColor: "#020202" }}>
         <SmoothScroll>
-          <CursorProvider global>
+          <ConditionalCursor>
             {children}
-            <Cursor className="size-6 text-primary drop-shadow-[0_0_8px_rgba(0,255,136,0.5)]" />
-          </CursorProvider>
+          </ConditionalCursor>
           <Analytics />
         </SmoothScroll>
       </body>

@@ -94,6 +94,22 @@
   --color-neon: var(--neon);
 }
 
+/* ── Hexagon canvas background ───────────────────────────────────────────── */
+
+/*
+  Tło to teraz pojedynczy element <canvas> — GPU layer, zero DOM repaints.
+  pointer-events: none podczas scrollu = canvas nie przechwytuje zdarzeń myszy
+  gdy użytkownik scrolluje (klasa dodawana przez smooth-scroll.tsx).
+*/
+[data-slot="hexagon-background"] {
+  transform: translateZ(0);
+}
+html.is-scrolling [data-slot="hexagon-background"] {
+  pointer-events: none;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -154,5 +170,17 @@
 
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Shimmer keyframe for buttons ───────────────────────────────────────── */
+@keyframes shimmer {
+  0% { transform: translateX(-100%) skewX(-12deg); }
+  100% { transform: translateX(300%) skewX(-12deg); }
+}
+
+/* ── Selection colour ──────────────────────────────────────────────────── */
+::selection {
+  background: rgba(0, 255, 136, 0.18);
+  color: #f0f0f0;
 }
 

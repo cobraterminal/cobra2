@@ -5,13 +5,13 @@ import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 
 const techLogos = [
-  { name: "Solana", src: "/logos/solanaLogoMark.svg" },
-  { name: "Pump.fun", src: "/logos/pump-fun-seeklogo.svg" },
-  { name: "Jito", src: "/logos/jito.png" },
-  { name: "React", src: "/logos/react-svgrepo-com.svg" },
-  { name: "Helius", src: "/logos/Helius-Vertical-Logo.svg" },
-  { name: "Privy", src: "/logos/Privy_Brandmark_Black.svg" },
-  { name: "SplitNOW", src: "/logos/splitnow-logo.png" },
+  { name: "Solana",   src: "/logos/solanaLogoMark.svg",        size: 28 },
+  { name: "Pump.fun", src: "/logos/pump-fun-seeklogo.svg",     size: 28 },
+  { name: "Jito",     src: "/logos/jito.png",                  size: 36 },
+  { name: "React",    src: "/logos/react-svgrepo-com.svg",     size: 36 },
+  { name: "Helius",   src: "/logos/Helius-Vertical-Logo.svg",  size: 36 },
+  { name: "Privy",    src: "/logos/Privy_Brandmark_Black.svg", size: 36 },
+  { name: "SplitNOW", src: "/logos/splitnow-logo.png",         size: 36 },
 ]
 
 export function TechTicker() {
@@ -19,35 +19,39 @@ export function TechTicker() {
   const inView = useInView(ref, { amount: 0.2, once: false })
 
   return (
-    <section className="py-16 border-y border-border overflow-hidden bg-card/50">
+    <section className="py-12 border-y border-white/[0.05] overflow-hidden">
+      <p className="text-center text-[10px] font-mono text-white/20 tracking-[0.3em] uppercase mb-7">
+        Powered by
+      </p>
+
       <motion.div
         ref={ref}
         initial={{ opacity: 0 }}
         animate={{ opacity: inView ? 1 : 0 }}
+        transition={{ duration: 0.6 }}
         className="relative overflow-hidden"
         style={{
-          maskImage:
-            "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent, black 12%, black 88%, transparent)",
+          maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
         }}
       >
         <div className="flex animate-marquee">
           {[...techLogos, ...techLogos].map((tech, index) => (
             <div
               key={`${tech.name}-${index}`}
-              className="flex items-center gap-4 px-10 whitespace-nowrap"
+              className="flex items-center gap-3 px-10 whitespace-nowrap"
             >
-              <div className="relative w-14 h-14 flex-shrink-0 flex items-center justify-center rounded-xl bg-white/[0.02] backdrop-blur-xl p-2">
+              <div className="flex-shrink-0 flex items-center justify-center" style={{ width: tech.size, height: tech.size }}>
                 <Image
                   src={tech.src}
                   alt={tech.name}
-                  width={48}
-                  height={48}
-                  className="object-contain max-h-10 w-auto"
+                  width={tech.size}
+                  height={tech.size}
+                  className="object-contain w-auto"
+                  style={{ maxHeight: tech.size, filter: "brightness(0) invert(1)", opacity: 0.35 }}
                 />
               </div>
-              <span className="text-muted-foreground font-medium text-sm">
+              <span className="text-[11px] font-mono text-white/30 tracking-wider">
                 {tech.name}
               </span>
             </div>
